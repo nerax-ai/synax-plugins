@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "id": "@synax-ai/endpoint-anthropic",
+  "name": "Anthropic Endpoint",
+  "version": "0.2.0",
+  "runtime": { "main": "dist/index.js", "module": "esm" },
+  "contributes": {
+    "endpoint": [{
+      "id": "anthropic",
+      "displayName": "Anthropic Messages Endpoint",
+      "description": "Exposes the Anthropic Messages protocol through a Synax Host route.",
+      "executable": true,
+      "defaultOptions": {},
+      "schema": { "fields": [] }
+    }]
+  }
+}

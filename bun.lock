@@ -1,0 +1,280 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "@synax-ai/plugins-workspace",
+      "devDependencies": {
+        "@nerax-ai/logger": "file:../nerax/packages/logger",
+        "@nerax-ai/plugin": "file:../nerax/packages/plugin",
+        "@nerax-ai/storage": "file:../nerax/packages/storage",
+        "@synax-ai/core": "file:../synax/packages/core",
+        "@synax-ai/sdk": "file:../synax/packages/sdk",
+        "@synax-ai/server": "file:../synax/packages/server",
+        "ajv": "^8.17.1",
+        "bun-types": "^1.3.14",
+        "hono": "^4.11.7",
+        "typescript": "^5.9.3",
+        "undici": "^7.0.0",
+      },
+    },
+    "endpoint-anthropic": {
+      "name": "@synax-ai/endpoint-anthropic",
+      "version": "0.2.0",
+      "dependencies": {
+        "hono": "^4.11.7",
+      },
+      "peerDependencies": {
+        "@nerax-ai/plugin": "^0.2.0",
+        "@synax-ai/sdk": "^0.2.0",
+      },
+    },
+    "endpoint-openai": {
+      "name": "@synax-ai/endpoint-openai",
+      "version": "0.2.0",
+      "dependencies": {
+        "hono": "^4.11.7",
+      },
+      "peerDependencies": {
+        "@nerax-ai/plugin": "^0.2.0",
+        "@synax-ai/sdk": "^0.2.0",
+      },
+    },
+    "provider-anthropic": {
+      "name": "@synax-ai/provider-anthropic",
+      "version": "0.2.0",
+      "dependencies": {
+        "undici": "^7.0.0",
+      },
+      "peerDependencies": {
+        "@nerax-ai/plugin": "^0.2.0",
+        "@synax-ai/sdk": "^0.2.0",
+      },
+    },
+    "provider-openai-chat": {
+      "name": "@synax-ai/provider-openai-chat",
+      "version": "0.2.0",
+      "dependencies": {
+        "undici": "^7.0.0",
+      },
+      "peerDependencies": {
+        "@nerax-ai/plugin": "^0.2.0",
+        "@synax-ai/sdk": "^0.2.0",
+      },
+    },
+    "provider-openai-responses": {
+      "name": "@synax-ai/provider-openai-responses",
+      "version": "0.2.0",
+      "dependencies": {
+        "undici": "^7.0.0",
+      },
+      "peerDependencies": {
+        "@nerax-ai/plugin": "^0.2.0",
+        "@synax-ai/sdk": "^0.2.0",
+      },
+    },
+    "provider-systemone": {
+      "name": "@synax-ai/provider-systemone",
+      "version": "0.2.0",
+      "dependencies": {
+        "undici": "^7.0.0",
+      },
+      "peerDependencies": {
+        "@nerax-ai/plugin": "^0.2.0",
+        "@synax-ai/sdk": "^0.2.0",
+      },
+    },
+  },
+  "overrides": {
+    "@nerax-ai/logger": "file:../nerax/packages/logger",
+    "@nerax-ai/plugin": "file:../nerax/packages/plugin",
+    "@nerax-ai/storage": "file:../nerax/packages/storage",
+    "@synax-ai/core": "file:../synax/packages/core",
+    "@synax-ai/sdk": "file:../synax/packages/sdk",
+  },
+  "packages": {
+    "@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", { "dependencies": { "@nerax-ai/storage": "workspace:*" } }],
+
+    "@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/core": ["@synax-ai/core@file:../synax/packages/core", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "@synax-ai/sdk": "workspace:*", "zod": "^4.3.6" } }],
+
+    "@synax-ai/endpoint-anthropic": ["@synax-ai/endpoint-anthropic@workspace:endpoint-anthropic"],
+
+    "@synax-ai/endpoint-openai": ["@synax-ai/endpoint-openai@workspace:endpoint-openai"],
+
+    "@synax-ai/provider-anthropic": ["@synax-ai/provider-anthropic@workspace:provider-anthropic"],
+
+    "@synax-ai/provider-openai-chat": ["@synax-ai/provider-openai-chat@workspace:provider-openai-chat"],
+
+    "@synax-ai/provider-openai-responses": ["@synax-ai/provider-openai-responses@workspace:provider-openai-responses"],
+
+    "@synax-ai/provider-systemone": ["@synax-ai/provider-systemone@workspace:provider-systemone"],
+
+    "@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/server": ["@synax-ai/server@file:../synax/packages/server", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "@nerax-ai/storage": "^0.2.0", "@synax-ai/core": "workspace:*", "@synax-ai/sdk": "workspace:*", "hono": "^4.12.0" } }],
+
+    "@types/node": ["@types/node@26.2.0", "", { "dependencies": { "undici-types": "~8.3.0" } }, "sha512-5IviulTZeRNp2vAJ514cc/HUlY5nZ9fCbq9DMyC52BrhFZACo3nI0R7qBxhQmo/d27NFe96ur/b7Wwxklda+kg=="],
+
+    "ajv": ["ajv@8.20.0", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA=="],
+
+    "bun-types": ["bun-types@1.3.14", "", { "dependencies": { "@types/node": "*" } }, "sha512-4N0ig0fEomHt5R0KCFWjovxow98rIoRwKolrYdCcknNwMekCXRnWEUvgu5soYV8QXtVsrUD8B95MBOZGPvr6KQ=="],
+
+    "fast-deep-equal": ["fast-deep-equal@3.1.3", "", {}, "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="],
+
+    "fast-uri": ["fast-uri@3.1.8", "", {}, "sha512-GZMtZUTNRpOVIECoXwLNZS5xUGE+mVNbTB8h/7Rwh2TFWcBQiPzTgyZi05BF9UMZKkLJv8XBRJTlU7zg8+ZfMg=="],
+
+    "hono": ["hono@4.13.2", "", {}, "sha512-JydRilDRkYBQMt9qR9U92mXxmbGqsqSn/IKOrh4e7/gEbn+0zSr8igTu0obwJoNGN4sez28DIql7FBHWydoJpA=="],
+
+    "json-schema-traverse": ["json-schema-traverse@1.0.0", "", {}, "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug=="],
+
+    "require-from-string": ["require-from-string@2.0.2", "", {}, "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw=="],
+
+    "semver": ["semver@7.8.5", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "undici": ["undici@7.29.0", "", {}, "sha512-IDxfleLmmbSskfWSUATiN1nfn2rDuvnMOqb5CWR92iIfojA0Ud+ulOAAEQ57LPr9rWmsreUyf5lwyao+7GNNVw=="],
+
+    "undici-types": ["undici-types@8.3.0", "", {}, "sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ=="],
+
+    "zod": ["zod@4.6.5", "", {}, "sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q=="],
+
+    "@nerax-ai/logger/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/core/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", { "dependencies": { "@nerax-ai/storage": "workspace:*" } }],
+
+    "@synax-ai/core/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/core/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/endpoint-anthropic/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/endpoint-anthropic/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/endpoint-openai/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/endpoint-openai/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/provider-anthropic/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/provider-anthropic/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/provider-openai-chat/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/provider-openai-chat/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/provider-openai-responses/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/provider-openai-responses/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/provider-systemone/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/provider-systemone/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/server/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", { "dependencies": { "@nerax-ai/storage": "workspace:*" } }],
+
+    "@synax-ai/server/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/server/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/server/@synax-ai/core": ["@synax-ai/core@file:../synax/packages/core", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "@synax-ai/sdk": "workspace:*", "zod": "^4.3.6" } }],
+
+    "@synax-ai/server/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/core/@nerax-ai/logger/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/core/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/core/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/core/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/core/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/endpoint-anthropic/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/endpoint-anthropic/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/endpoint-anthropic/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/endpoint-anthropic/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/endpoint-openai/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/endpoint-openai/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/endpoint-openai/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/endpoint-openai/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/provider-anthropic/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-anthropic/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/provider-anthropic/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-anthropic/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/provider-openai-chat/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-openai-chat/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/provider-openai-chat/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-openai-chat/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/provider-openai-responses/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-openai-responses/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/provider-openai-responses/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-openai-responses/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/provider-systemone/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-systemone/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/provider-systemone/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/provider-systemone/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/server/@nerax-ai/logger/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/server/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/server/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/server/@synax-ai/core/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", { "dependencies": { "@nerax-ai/storage": "workspace:*" } }],
+
+    "@synax-ai/server/@synax-ai/core/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", { "dependencies": { "@nerax-ai/logger": "workspace:*", "@nerax-ai/storage": "workspace:*", "semver": "7.8.5" } }],
+
+    "@synax-ai/server/@synax-ai/core/@synax-ai/sdk": ["@synax-ai/sdk@file:../synax/packages/sdk", { "dependencies": { "@nerax-ai/logger": "^0.2.0", "@nerax-ai/plugin": "^0.2.0", "hono": "^4.12.0" } }],
+
+    "@synax-ai/server/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/server/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+
+    "@synax-ai/server/@synax-ai/core/@nerax-ai/logger/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/server/@synax-ai/core/@nerax-ai/plugin/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/server/@synax-ai/core/@nerax-ai/plugin/@nerax-ai/storage": ["@nerax-ai/storage@file:../nerax/packages/storage", {}],
+
+    "@synax-ai/server/@synax-ai/core/@synax-ai/sdk/@nerax-ai/logger": ["@nerax-ai/logger@file:../nerax/packages/logger", {}],
+
+    "@synax-ai/server/@synax-ai/core/@synax-ai/sdk/@nerax-ai/plugin": ["@nerax-ai/plugin@file:../nerax/packages/plugin", {}],
+  }
+}

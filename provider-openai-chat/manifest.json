@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 1,
+  "id": "@synax-ai/provider-openai-chat",
+  "name": "OpenAI Chat Provider",
+  "version": "0.2.0",
+  "runtime": { "main": "dist/index.js", "module": "esm" },
+  "permissions": ["network"],
+  "contributes": {
+    "provider": [{
+      "id": "openai-chat",
+      "displayName": "OpenAI Chat Provider",
+      "description": "OpenAI Chat Completions provider with Host-owned transport lifetime.",
+      "executable": true,
+      "defaultOptions": { "baseURL": "https://api.openai.com/v1" },
+      "schema": { "fields": [
+        { "name": "apiKey", "type": "string", "label": "API Key", "secret": true, "required": true, "minLength": 1 },
+        { "name": "baseURL", "type": "string", "label": "Base URL", "required": true },
+        { "name": "proxy", "type": "string", "label": "Proxy URL" }
+      ] }
+    }]
+  }
+}

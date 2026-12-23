@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 1,
+  "id": "@synax-ai/provider-systemone",
+  "name": "System One Decision Provider",
+  "version": "0.2.0",
+  "runtime": { "main": "dist/index.js", "module": "esm" },
+  "permissions": ["network"],
+  "contributes": {
+    "provider": [{
+      "id": "systemone",
+      "displayName": "System One",
+      "description": "Typed decisions from an explicitly configured HTTP service.",
+      "executable": true,
+      "schema": { "fields": [
+        { "name": "endpoint", "type": "string", "label": "Full decision URL", "required": true },
+        { "name": "apiKey", "type": "string", "label": "Bearer token", "secret": true, "required": false, "minLength": 1 },
+        { "name": "responseModel", "type": "string", "label": "Pinned response model ID" },
+        { "name": "allowLoopbackHTTP", "type": "boolean", "label": "Allow anonymous HTTP loopback fixture" }
+      ] }
+    }]
+  }
+}

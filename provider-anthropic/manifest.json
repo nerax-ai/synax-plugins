@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "@synax-ai/provider-anthropic",
+  "name": "Anthropic Provider",
+  "version": "0.2.0",
+  "runtime": { "main": "dist/index.js", "module": "esm" },
+  "permissions": ["network"],
+  "contributes": {
+    "provider": [{
+      "id": "anthropic",
+      "displayName": "Anthropic Provider",
+      "description": "Anthropic Messages provider with Host-owned transport lifetime.",
+      "executable": true,
+      "defaultOptions": { "baseURL": "https://api.anthropic.com", "streaming": true },
+      "schema": { "fields": [
+        { "name": "apiKey", "type": "string", "label": "API Key", "secret": true, "required": true, "minLength": 1 },
+        { "name": "baseURL", "type": "string", "label": "Base URL", "required": true },
+        { "name": "proxy", "type": "string", "label": "Proxy URL" },
+        { "name": "streaming", "type": "boolean", "label": "Use native streaming", "default": true }
+      ] }
+    }]
+  }
+}

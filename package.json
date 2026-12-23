@@ -1,0 +1,48 @@
+{
+  "license": "MIT",
+  "name": "@synax-ai/plugins-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "endpoint-anthropic",
+    "endpoint-openai",
+    "provider-anthropic",
+    "provider-openai-chat",
+    "provider-openai-responses",
+    "provider-systemone"
+  ],
+  "scripts": {
+    "clean": "bun scripts/run-packages.ts clean",
+    "lint": "bun scripts/run-packages.ts lint",
+    "typecheck": "bun scripts/run-packages.ts typecheck && tsc -p tsconfig.test.json --noEmit",
+    "build": "bun scripts/run-packages.ts build",
+    "test": "bun test",
+    "test:contract": "bun test test/contract.test.ts",
+    "test:host": "bun test test/host.test.ts",
+    "test:fixtures": "bun test test/fixtures.test.ts",
+    "prepack:all": "bun scripts/prepack-all.ts",
+    "test:pack": "bun scripts/test-pack.ts",
+    "openapi:extensions": "bun scripts/openapi-extensions.ts",
+    "test:api-contract": "bun test test/endpoint-http.test.ts test/api-contract.test.ts test/deployment-contract.test.ts test/server-deployment.test.ts"
+  },
+  "devDependencies": {
+    "@nerax-ai/logger": "file:../nerax/packages/logger",
+    "@nerax-ai/plugin": "file:../nerax/packages/plugin",
+    "@nerax-ai/storage": "file:../nerax/packages/storage",
+    "@synax-ai/sdk": "file:../synax/packages/sdk",
+    "@synax-ai/core": "file:../synax/packages/core",
+    "@synax-ai/server": "file:../synax/packages/server",
+    "ajv": "^8.17.1",
+    "bun-types": "^1.3.14",
+    "hono": "^4.11.7",
+    "undici": "^7.0.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@nerax-ai/logger": "file:../nerax/packages/logger",
+    "@nerax-ai/plugin": "file:../nerax/packages/plugin",
+    "@nerax-ai/storage": "file:../nerax/packages/storage",
+    "@synax-ai/sdk": "file:../synax/packages/sdk",
+    "@synax-ai/core": "file:../synax/packages/core"
+  }
+}

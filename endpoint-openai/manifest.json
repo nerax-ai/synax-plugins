@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "id": "@synax-ai/endpoint-openai",
+  "name": "OpenAI Endpoint",
+  "version": "0.2.0",
+  "runtime": { "main": "dist/index.js", "module": "esm" },
+  "contributes": {
+    "endpoint": [{
+      "id": "openai",
+      "displayName": "OpenAI Endpoint",
+      "description": "Exposes Chat Completions and Responses protocols through a Synax Host route.",
+      "executable": true,
+      "defaultOptions": {},
+      "schema": { "fields": [] }
+    }]
+  }
+}

@@ -83,6 +83,7 @@ try {
   };
   await run(['bun', '--no-env-file', 'verify.ts'], consumer, env);
   await run(['bunx', '--bun', 'tsc', '-p', join(consumer, 'tsconfig.json')], root, env);
+  await run(['bunx', '--bun', 'tsc', '-p', join(consumer, 'tsconfig.json'), '--module', 'NodeNext', '--moduleResolution', 'NodeNext'], root, env);
 
   const lockText = readFileSync(join(consumer, 'bun.lock'), 'utf8');
   if (lockText.includes('../synax/packages/') || lockText.includes('../nerax/packages/') || lockText.includes('workspace:') || lockText.includes('link:')) {
@@ -130,10 +131,13 @@ function auditArchive(archive: string): void {
     entry.includes('/test/') || /(?:bun\.lockb?|tsconfig[^/]*\.json|\.tsbuildinfo)$/.test(entry),
   );
   if (forbidden.length) throw new Error(`${basename(archive)} contains forbidden files: ${forbidden.join(', ')}`);
-  if (!entries.includes('package/manifest.json') || !entries.includes('package/package.json') || !entries.includes('package/dist/index.js') || !entries.includes('package/dist/index.d.ts')) {
+  const metadata = ['package/package.json', 'package/manifest.json', 'package/LICENSE', 'package/README.md'];
+  const required = [...metadata, 'package/dist/index.js', 'package/dist/index.d.ts', 'package/dist/LICENSE.semver'];
+  if (basename(archive).startsWith('synax-ai-provider-')) required.push('package/dist/LICENSE.undici', 'package/dist/LICENSE.fetch');
+  if (!required.every((file) => entries.includes(file))) {
     throw new Error(`${basename(archive)} is missing deterministic package files`);
   }
-  if (entries.some((entry) => !entry.startsWith('package/dist/') && entry !== 'package/package.json' && entry !== 'package/manifest.json')) {
+  if (entries.some((entry) => !entry.startsWith('package/dist/') && !metadata.includes(entry))) {
     throw new Error(`${basename(archive)} contains a non-allowlisted file`);
   }
 }

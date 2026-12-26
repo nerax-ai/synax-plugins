@@ -1,6 +1,12 @@
 {
   "license": "MIT",
   "name": "@synax-ai/provider-systemone",
+  "description": "Connect Synax to a separately deployed System One decision service.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/synax-plugins.git",
+    "directory": "provider-systemone"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",

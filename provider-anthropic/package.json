@@ -1,6 +1,12 @@
 {
   "license": "MIT",
   "name": "@synax-ai/provider-anthropic",
+  "description": "Send Synax language requests to Anthropic Messages APIs.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/synax-plugins.git",
+    "directory": "provider-anthropic"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",

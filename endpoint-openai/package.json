@@ -1,6 +1,12 @@
 {
   "license": "MIT",
   "name": "@synax-ai/endpoint-openai",
+  "description": "Expose OpenAI-compatible HTTP routes from a Synax gateway.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/synax-plugins.git",
+    "directory": "endpoint-openai"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",

@@ -1,6 +1,12 @@
 {
   "license": "MIT",
   "name": "@synax-ai/provider-openai-chat",
+  "description": "Send Synax language requests to OpenAI-compatible Chat Completions APIs.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nerax-ai/synax-plugins.git",
+    "directory": "provider-openai-chat"
+  },
   "version": "0.2.0",
   "type": "module",
   "main": "./dist/index.js",
